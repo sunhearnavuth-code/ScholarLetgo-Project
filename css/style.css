@@ -1,0 +1,695 @@
+/* ==========================================================================
+   Scholarletgo — stylesheet
+   Rebuilt by hand from the Webflow project. Sections:
+   1. Fonts & design tokens   2. Base   3. Layout   4. Header & footer
+   5. Typography helpers      6. Buttons & tags     7. Home page
+   8. Scholarship list        9. Scholarship detail  10. 404   11. Responsive
+   ========================================================================== */
+
+/* 1. Fonts & design tokens ------------------------------------------------ */
+@font-face {
+  font-family: "Rethink Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/rethink-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Rethink Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/rethink-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Rethink Sans";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/rethink-sans-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* colours */
+  --black: #000;
+  --white: #fff;
+  --blue: #0057ff;
+  --red: #c81e43;
+  --green: #28a359;
+  --navy: #133654;
+  --teal: #13544e;
+
+  --black-70: #000000b3;
+  --black-50: #00000080;
+  --black-10: #0000001a;
+  --black-04: #0000000a;
+  --white-70: #ffffffb3;
+  --white-20: #ffffff33;
+  --blue-20: #0057ff33;
+  --blue-04: #0057ff0a;
+  --red-20: #c81e4333;
+  --red-04: #c81e430a;
+  --green-20: #28a35933;
+  --green-04: #28a3590a;
+
+  /* spacing */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
+  --space-11: 6rem;
+  --space-12: 8rem;
+  --space-13: 10rem;
+  --space-14: 12rem;
+
+  --ease: cubic-bezier(.39, .575, .565, 1);
+}
+
+/* 2. Base ----------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--black);
+  background: var(--white);
+  font-family: "Rethink Sans", "Khmer UI", "Leelawadee UI", "Noto Sans Khmer", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; }
+h1 { font-size: 3rem; font-weight: 700; line-height: 110%; }
+h2 { font-size: 2.25rem; font-weight: 700; line-height: 120%; }
+h3 { font-size: 2rem; font-weight: 700; line-height: 120%; }
+p { margin-top: 0; margin-bottom: 0; }
+a { color: var(--black); text-decoration: none; }
+img { max-width: 100%; vertical-align: middle; display: inline-block; }
+strong { font-weight: bold; }
+
+/* 3. Layout --------------------------------------------------------------- */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* page content starts below the fixed header */
+.sections { flex: 1; padding-top: var(--space-13); }
+.sections.extra-padding { padding-top: var(--space-14); }
+
+.container {
+  width: 100%;
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+.container.full-page { max-width: none; }
+
+.max-width-regular { width: 100%; max-width: 74rem; margin: 0 auto; }
+.max-width-small { width: 100%; max-width: 43rem; margin: 0 auto; }
+
+.spacer-small { height: 3rem; }
+.spacer-regular { height: 6rem; }
+.spacer-large { height: 10rem; }
+
+/* 4. Header & footer ------------------------------------------------------ */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  width: 100%;
+  background: var(--white);
+  border-bottom: 1px solid var(--black-10);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  height: 4rem;
+}
+
+.nav__logo { display: inline-block; }
+.nav__logo img { width: 98px; }
+
+.nav__links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav__link { transition: color .2s var(--ease); }
+.nav__link:hover { color: var(--blue); }
+
+.footer { border-top: 1px solid var(--black-10); }
+
+.footer__content {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 4rem;
+  padding: var(--space-4) 0;
+}
+
+.footer__social { display: flex; align-items: center; gap: .25rem; }
+
+.social__link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 4rem;
+  background: var(--black-04);
+  transition: background-color .2s var(--ease);
+}
+.social__link:hover { background: var(--black-10); }
+.social__link img { width: 1rem; }
+
+.credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  padding: 0 24px;
+  border-top: 1px solid var(--black-10);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+.credit__brand { display: inline-flex; align-items: center; gap: 10px; }
+.credit__brand img { width: 40px; height: 40px; object-fit: contain; }
+
+/* 5. Typography helpers --------------------------------------------------- */
+.heading-huge { font-size: 3rem; font-weight: 700; line-height: 110%; }
+.heading-large { font-size: 2rem; font-weight: 700; line-height: 120%; }
+.heading-medium { font-size: 1.5rem; font-weight: 600; line-height: 135%; }
+.heading-small { font-size: 1.25rem; font-weight: 600; line-height: 140%; }
+
+.text-large { font-size: 1.5rem; font-weight: 600; line-height: 135%; }
+.text-regular { font-size: 1rem; line-height: 150%; }
+.text-small { font-size: .875rem; line-height: 140%; }
+.text-tiny { font-size: .75rem; font-weight: 500; line-height: 130%; }
+
+/* big page title used on the home, list and category pages */
+.page-title { max-width: 35rem; padding-left: 50px; }
+
+/* section titles ("university exploration", "Recent Scholarship") */
+.section-title { margin-top: 17px; padding-left: 53px; }
+.section-title.is-centered { padding: 0 var(--space-6); text-align: center; }
+
+/* 6. Buttons & tags ------------------------------------------------------- */
+.button,
+.button-outline,
+.button-small-outline {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  border-radius: 4rem;
+  font-weight: 500;
+}
+
+.button {
+  height: 3rem;
+  padding: var(--space-2) var(--space-6);
+  background: var(--blue);
+  color: var(--white);
+}
+
+.button-outline {
+  height: 3rem;
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--black);
+  background: var(--white);
+}
+
+.button-small-outline {
+  height: 2rem;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--black);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem;
+}
+.tags.align-right { justify-content: flex-end; }
+
+.tag,
+.tag-large {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--red-20);
+  border-radius: 4rem;
+  background: var(--red-04);
+  color: var(--red);
+}
+.tag-large { height: 2rem; }
+
+.tag.is-blue,
+.tag-large.is-blue { border-color: var(--blue-20); background: var(--blue-04); color: var(--blue); }
+.tag.is-green,
+.tag-large.is-green { border-color: var(--green-20); background: var(--green-04); color: var(--green); }
+
+.company-logo {
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--black-10);
+  border-radius: 4rem;
+  object-fit: contain;
+}
+
+/* 7. Home page ------------------------------------------------------------ */
+.testimonials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+  padding: var(--space-9);
+  border-radius: 1rem;
+  background: var(--navy);
+}
+.testimonial.is-teal { background: var(--teal); }
+
+.testimonial__top {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.testimonial__person {
+  display: flex;
+  padding-left: 1rem; /* same offset as the original card */
+  align-items: center;
+  gap: 1rem;
+  color: var(--white-70);
+}
+
+.testimonial__img {
+  width: 4rem;
+  height: 4rem;
+  margin: 2px 0 4px;
+  padding-bottom: 6px;
+  object-fit: cover;
+}
+
+.testimonial__quote { color: var(--white); }
+
+.testimonial__label { color: var(--white-70); font-weight: 600; }
+
+.testimonial__bottom { display: flex; flex-direction: column; gap: .5rem; }
+
+.testimonial__date {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--white-20);
+  color: var(--white);
+}
+
+/* university cards */
+.universities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px 71px;
+  margin-top: 28px;
+  padding: 0 var(--space-6);
+}
+
+.university {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 176px;
+  height: 290px;
+  padding-bottom: 122px; /* keeps the logo in the upper part of the card */
+  border-radius: 20px;
+  background: var(--navy);
+  transition: opacity .2s;
+}
+.university:hover { opacity: .9; }
+.university img { width: 88px; }
+
+/* 8. Scholarship list ----------------------------------------------------- */
+.title-section { margin-bottom: 1.5rem; }
+
+.jobs__home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+}
+
+.jobs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--black-10);
+  border-radius: 1rem;
+  background: var(--white);
+  transition: background-color .2s var(--ease);
+}
+.jobs__link:hover { background: var(--black-04); }
+
+.jobs__label { display: flex; align-items: center; gap: 1rem; }
+
+.jobs__position {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+}
+
+.jobs__company {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem .5rem;
+  color: var(--black-50);
+  font-weight: 500;
+}
+
+.bullet {
+  flex: none;
+  width: .25rem;
+  height: .25rem;
+  border-radius: 4rem;
+  background: var(--black-50);
+}
+
+.jobs__tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .25rem;
+}
+
+/* category buttons on the "Find scholarship" page */
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.areas__tag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 4rem;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--black-10);
+  border-radius: 1rem;
+  background: var(--white);
+  font-weight: 500;
+}
+
+/* search box */
+.search { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.search--home { max-width: 35rem; margin: 1.5rem 0 0; padding-left: 50px; }
+.search__input {
+  flex: 1;
+  width: 100%;
+  height: 3rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--black-10);
+  border-radius: 4rem;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+.search__field { position: relative; flex: 1; }
+.search__suggestions {
+  position: absolute;
+  top: calc(100% + .375rem);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: 22rem;
+  margin: 0;
+  padding: .375rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--black-10);
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: 0 12px 32px #00000014;
+}
+.search__suggestions[hidden] { display: none; }
+.search__suggestions a {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .75rem;
+  border-radius: .75rem;
+}
+.search__suggestions a:hover,
+.search__suggestions a.is-active { background: var(--black-04); }
+.search__suggestions img {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--black-10);
+  border-radius: 4rem;
+  object-fit: contain;
+}
+.search__suggestions strong { display: block; font-weight: 600; line-height: 130%; }
+.search__suggestion-detail { display: block; color: var(--black-50); font-size: .875rem; line-height: 130%; }
+.search__no-match { padding: .75rem; color: var(--black-50); }
+.search__input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.search .button { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
+.jobs { scroll-margin-top: 5rem; }
+.search__count { min-height: 1.25rem; margin-bottom: 1rem; color: var(--black-50); }
+.search__empty { padding: var(--space-6); border-radius: 1rem; background: var(--black-04); text-align: center; }
+.jobs__list li[hidden] { display: none; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 9. Scholarship detail --------------------------------------------------- */
+.job-intro {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  padding: var(--space-6);
+  border: 1px solid var(--black-10);
+  border-radius: 1rem;
+}
+
+.job-intro__cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-6) var(--space-9);
+  text-align: center;
+}
+
+.job-intro__company {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.link-text { transition: color .2s var(--ease); }
+.link-text:hover { color: var(--blue); }
+
+.job-intro__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  padding: var(--space-6) var(--space-9);
+  border-left: 1px solid var(--black-10);
+}
+
+.job-intro__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .5rem;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--black-10);
+}
+.job-intro__item:last-child { padding-bottom: 0; border-bottom: none; }
+
+.job-intro__tags { display: flex; flex-wrap: wrap; gap: .25rem; }
+
+.rich-text { margin-bottom: 1.5rem; }
+.rich-text p { margin-bottom: 1rem; color: var(--black-70); line-height: 175%; }
+.rich-text h1,
+.rich-text h2 { margin: 3rem 0 1rem; font-size: 2rem; line-height: 120%; }
+.rich-text h3 { margin: 2rem 0 1rem; font-size: 1.5rem; line-height: 135%; }
+.rich-text h4 { margin: 1rem 0; font-size: 1.25rem; line-height: 140%; }
+.rich-text h5 { margin: 1rem 0; font-size: 1.125rem; line-height: 140%; }
+.rich-text ul,
+.rich-text ol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+  margin: 1rem 0 1.25rem;
+  padding-left: 1.5rem;
+  color: var(--black-70);
+  line-height: 175%;
+}
+.rich-text a { color: var(--blue); overflow-wrap: anywhere; }
+.rich-text a:hover { text-decoration: underline; }
+.rich-text strong,
+.rich-text em { color: var(--black); }
+
+/* 10. 404 page ------------------------------------------------------------ */
+.not-found {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem;
+  padding-top: var(--space-11);
+}
+.not-found__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: var(--space-6);
+}
+.not-found__image { width: 100%; padding: var(--space-6); }
+.not-found__image img { width: 100%; }
+
+/* 11. Responsive ---------------------------------------------------------- */
+@media (max-width: 991px) {
+  .testimonials { display: flex; flex-direction: column; gap: .5rem; }
+  .jobs__list { gap: .5rem; }
+  .nav__link:hover { color: var(--black); }
+  .social__link,
+  .jobs__link,
+  .link-text { transition: none; }
+  .jobs__link:hover { background: var(--white); }
+  .link-text:hover { color: var(--black); }
+}
+
+@media (max-width: 767px) {
+  .search--home { padding: 0 var(--space-5); }
+  .universities { gap: 1rem; }
+  .heading-huge,
+  h1 { font-size: 2.25rem; }
+  .heading-large { font-size: 1.75rem; }
+  .heading-medium { font-size: 1.25rem; }
+  .heading-small { font-size: 1.125rem; }
+  .text-large { font-size: 1.25rem; line-height: 140%; }
+
+  .nav { gap: 1.5rem; }
+  .hidden-phone { display: none; }
+  .container { padding-left: var(--space-5); padding-right: var(--space-5); }
+  .sections,
+  .sections.extra-padding { padding-top: var(--space-12); }
+
+  .spacer-small { height: 2rem; }
+  .spacer-regular { height: 5rem; }
+  .spacer-large { height: 6rem; }
+
+  .testimonial { padding: var(--space-7); }
+  .testimonial__top { gap: 1rem; }
+  .testimonial__person { gap: .75rem; }
+
+  .title-section { margin-bottom: 1rem; }
+  .tags.align-right { justify-content: center; }
+  .jobs__home { gap: 2rem; }
+  .jobs__link {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+    text-align: center;
+  }
+  .jobs__label { flex-direction: column; }
+  .jobs__position,
+  .jobs__tags { align-items: center; }
+
+  .areas { gap: .25rem; }
+  .areas__tag { height: 3.5rem; padding: 0 var(--space-4); }
+
+  .job-intro { flex-direction: column; padding-top: 0; padding-bottom: 0; }
+  .job-intro__cta { padding: var(--space-7) 0; }
+  .job-intro__summary {
+    padding: var(--space-7) 0;
+    border-top: 1px solid var(--black-10);
+    border-left: none;
+  }
+
+  .rich-text p { margin-bottom: .75rem; font-size: .875rem; }
+  .rich-text ul,
+  .rich-text ol { font-size: .875rem; }
+
+  .not-found { padding-top: var(--space-10); }
+  .not-found__image { padding: 16px; }
+  .credit { justify-content: center; }
+  .credit__links { display: none; }
+}
+
+@media (max-width: 479px) {
+  .nav { gap: 1rem; }
+  .container { padding-left: var(--space-4); padding-right: var(--space-4); }
+}
