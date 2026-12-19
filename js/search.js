@@ -126,11 +126,12 @@
   var listInput = document.getElementById('search-input');
   if (!listInput) return;
 
-  var cards = document.querySelectorAll('.jobs__list li[data-search]');
   var empty = document.querySelector('.search__empty');
   var count = document.querySelector('.search__count');
 
   function filter() {
+    // looked up each time: community scholarships (js/community.js) are added after the page loads
+    var cards = document.querySelectorAll('.jobs__list li[data-search]');
     var words = wordsOf(listInput.value);
     var shown = 0;
 

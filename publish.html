@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publish a scholarship | Scholarletgo</title>
+  <meta name="description" content="Share a real scholarship with students in Cambodia. Every submission is checked before it is published.">
+  <link rel="icon" href="images/logo.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="header">
+      <div class="container full-page">
+        <nav class="nav">
+          <a href="index.html" class="nav__logo"><img src="images/logo.webp" width="98" height="98" alt="Scholarletgo home"></a>
+          <div class="nav__links">
+            <a href="mailto:hello@devtalk.com" class="button-small-outline hidden-phone"><span class="text-small">Contact</span></a>
+            <a href="scholarships.html" class="nav__link"><span class="text-small">Find scholarship</span></a>
+            <a href="publish.html" class="nav__link is-current" aria-current="page"><span class="text-small">Publish scholarship</span></a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="sections">
+      <section class="container">
+        <div class="max-width-small">
+          <h1 class="heading-huge">Publish a scholarship</h1>
+          <p class="publish__lead">Know a scholarship that students should hear about? Send it to us. We check every submission before it appears on Scholarletgo, so please tell us who you are and where the scholarship comes from.</p>
+
+          <div class="policy" id="policy">
+            <h2 class="heading-small">Publishing rules</h2>
+            <ol class="policy__list">
+              <li><strong>The scholarship must be real.</strong> It must be offered by a real university, school, government or organization, and the link must go to its official page or application form.</li>
+              <li><strong>It must be free to apply.</strong> Do not post anything that asks students to pay a fee to you, or to give bank details or passwords.</li>
+              <li><strong>Your details must be true.</strong> Your name, age, address and national ID number must be your own. You must be 18 or older.</li>
+              <li><strong>We check before we publish.</strong> Scholarletgo may contact you, ask for proof, change the post or refuse it.</li>
+              <li><strong>Scams will be reported.</strong> Fake scholarships, and false identity details, will be removed and reported to the police and the relevant authorities. The person who submitted them will face the law.</li>
+              <li><strong>Your personal details stay private.</strong> We use your name, age, address and national ID only to check who you are. They are never shown on the website.</li>
+            </ol>
+          </div>
+
+          <form class="publish-form" id="publish-form" novalidate>
+            <fieldset class="publish-form__group">
+              <legend class="heading-small">About you</legend>
+              <div class="field">
+                <label for="full-name">Full name</label>
+                <input id="full-name" name="fullName" type="text" autocomplete="name" required maxlength="100">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="age">Age</label>
+                  <input id="age" name="age" type="number" inputmode="numeric" min="18" max="120" required>
+                  <p class="field__hint">You must be 18 or older.</p>
+                </div>
+                <div class="field">
+                  <label for="national-id">National ID number</label>
+                  <input id="national-id" name="nationalId" type="text" autocomplete="off" required maxlength="30">
+                </div>
+              </div>
+              <div class="field">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" required maxlength="200" placeholder="House, street, district, province">
+              </div>
+              <div class="field">
+                <label for="organization">Organization</label>
+                <input id="organization" name="organization" type="text" autocomplete="organization" required maxlength="150">
+                <p class="field__hint">The university, school, company or group you work for or represent.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="publish-form__group">
+              <legend class="heading-small">The scholarship</legend>
+              <div class="field">
+                <label for="scholarship-name">Scholarship name</label>
+                <input id="scholarship-name" name="scholarshipName" type="text" required maxlength="150" placeholder="e.g. AUPP Merit Scholarship">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="university">University</label>
+                  <input id="university" name="university" type="text" required maxlength="150">
+                </div>
+                <div class="field">
+                  <label for="coverage">Type of scholarship</label>
+                  <select id="coverage" name="coverage" required>
+                    <option value="">Choose one</option>
+                    <option>Full scholarship</option>
+                    <option>Partial scholarship</option>
+                    <option>Tuition discount</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="country">Country where students study</label>
+                <input id="country" name="country" type="text" required maxlength="80" value="Cambodia">
+              </div>
+              <div class="field">
+                <label for="majors">Majors offered</label>
+                <textarea id="majors" name="majors" rows="3" required maxlength="500" placeholder="e.g. Computer Science, Business, Law"></textarea>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="open-date">Available from</label>
+                  <input id="open-date" name="openDate" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="close-date">Available until</label>
+                  <input id="close-date" name="closeDate" type="date" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="url">Scholarship link</label>
+                <input id="url" name="url" type="url" inputmode="url" required maxlength="500" placeholder="https://">
+                <p class="field__hint">The official page where students can read about it and apply.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="publish-form__group">
+              <legend class="heading-small">Agreement</legend>
+              <label class="check"><input type="checkbox" name="agreeLegit" required><span>I confirm this scholarship is real and that the link goes to its official page.</span></label>
+              <label class="check"><input type="checkbox" name="agreeTrue" required><span>I confirm my details are true, and I am 18 or older.</span></label>
+              <label class="check"><input type="checkbox" name="agreeLaw" required><span>I have read the <a href="#policy" class="link-inline">publishing rules</a>. I understand that if I post a fake scholarship or false details, I will be reported and will face the law.</span></label>
+            </fieldset>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button type="submit" class="button publish-form__submit">Send for review</button>
+            <p class="field__hint">After we check it, your scholarship appears on the Find scholarship page for everyone to see. Your personal details are never shown.</p>
+          </form>
+
+          <div class="publish-done" id="publish-done" tabindex="-1" hidden>
+            <h2 class="heading-medium">Thank you, we got it</h2>
+            <p>Your scholarship is saved and waiting for review. We will check it, and when it is approved it will appear on the <a href="scholarships.html" class="link-inline">Find scholarship</a> page for everyone to see. Your personal details stay private.</p>
+            <div class="publish-done__actions">
+              <a href="scholarships.html" class="button">See all scholarships</a>
+              <button type="button" class="button-outline" id="publish-another">Share another scholarship</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="spacer-regular"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="container full-page">
+        <div class="footer__content">
+          <div class="footer__social">
+            <a href="https://x.com" target="_blank" rel="noopener" class="social__link"><img src="images/icons/x.svg" alt="X"></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social__link"><img src="images/icons/instagram.svg" alt="Instagram"></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social__link"><img src="images/icons/youtube.svg" alt="YouTube"></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social__link"><img src="images/icons/linkedin.svg" alt="LinkedIn"></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/publish.js"></script>
+  <div class="credit"><a href="index.html" class="credit__brand"><img src="images/logo.webp" width="40" height="40" alt="Scholarletgo logo"><span>Made by Scholarletgo</span></a></div>
+</body>
+</html>
